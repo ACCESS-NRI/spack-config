@@ -21,24 +21,27 @@ include:
 
   # Gadi downstream configuration scope
   - name: "access.nri.gadi.downstream"
-    path: "$spack/../spack-config/v1.1/gadi/downstream"
+    path: "$spack/../spack-config/scopes/gadi/downstream"
     when: '"gadi.nci.org.au" in hostname'
 
   # CI downstream configuration scope
   - name: "access.nri.ci.downstream"
-    path: "$spack/../spack-config/v1.1/ci/downstream"
+    path: "$spack/../spack-config/scopes/ci/downstream"
     when: '"gadi.nci.org.au" not in hostname'
 
   # Gadi configuration scope
   - name: "access.nri.gadi"
-    path: "$spack/../spack-config/v1.1/gadi"
+    path: "$spack/../spack-config/scopes/gadi"
     when: '"gadi.nci.org.au" in hostname'
 
   # CI configuration scope
   - name: "access.nri.ci"
-    path: "$spack/../spack-config/v1.1/ci"
+    path: "$spack/../spack-config/scopes/ci"
     when: '"gadi.nci.org.au" not in hostname'
+
+  - name: "access.nri.v1-1"
+    path: "$spack/../spack-config/v1.1"
 
   # system configuration scope replaced by access.nri.defaults scope
   - name: "access.nri.defaults"
-    path: "$spack/../spack-config/v1.1"
+    path: "$spack/../spack-config/scopes/defaults"
