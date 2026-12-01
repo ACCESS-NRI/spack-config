@@ -2,6 +2,8 @@
 modules:
   default:
     tcl:
+      # NOTE: Required to retain the current behaviour of build-cd
+      exclude_implicits: true
       # NOTE: This section needs to be kept in-sync with the corresponding
       # packages.yaml file.
       ^openmpi@4.0.2:

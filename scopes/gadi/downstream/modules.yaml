@@ -4,3 +4,20 @@ modules:
     roots:
       tcl: "/g/data/$PROJECT/$USER/spack/$spack_short_version/release/modules"
       lmod: "/g/data/$PROJECT/$USER/spack/$spack_short_version/release/lmod"
+    tcl:
+      exclude:
+      - "openmpi"
+      # NOTE: This section needs to be kept in-sync with the corresponding
+      # packages.yaml file.
+      '%openmpi@4.0.2':
+        load:
+        - openmpi/4.0.2
+      '%openmpi@4.1.5':
+        load:
+        - openmpi/4.1.5
+      '%openmpi@4.1.7':
+        load:
+        - openmpi/4.1.7
+      '%openmpi@5.0.8':
+        load:
+        - openmpi/5.0.8
