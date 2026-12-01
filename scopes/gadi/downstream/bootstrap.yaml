@@ -1,2 +1,2 @@
 bootstrap:
-  root:: /g/data/$PROJECT/$USER/spack/1.1/bootstrap
+  root:: /g/data/$PROJECT/$USER/spack/$spack_short_version/bootstrap

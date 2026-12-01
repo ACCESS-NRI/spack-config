@@ -2,5 +2,5 @@
 modules:
   default:
     roots:
-      tcl: "/g/data/$PROJECT/$USER/spack/1.1/release/modules"
-      lmod: "/g/data/$PROJECT/$USER/spack/1.1/release/lmod"
+      tcl: "/g/data/$PROJECT/$USER/spack/$spack_short_version/release/modules"
+      lmod: "/g/data/$PROJECT/$USER/spack/$spack_short_version/release/lmod"
