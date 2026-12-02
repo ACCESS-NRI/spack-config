@@ -94,7 +94,7 @@ export SPACK_USER_CACHE_PATH="/g/data/$PROJECT/$USER/spack/$SPACK_VERSION/spack-
 spack repo update
 ```
 
-Do _not_ run `spack bootstrap now` as the service user because it create temporary and permanent files in `/g/data/$PROJECT/$USER/spack/$SPACK_VERSION`.
+Do _not_ run `spack bootstrap now` as the service user because it creates temporary and permanent files in `/g/data/$PROJECT/$USER/spack/$SPACK_VERSION`.
 
 #### Update Spack instance
 ```
@@ -195,50 +195,65 @@ spack repo update
 ╰╌╌╌╌╌╌╌╯
 
 - name: "access.nri.gadi.downstream"
-  path: "$spack/../spack-config/v1.1/gadi/downstream"
+  path: "$spack/../spack-config/scopes/gadi/downstream"
   when: '"gadi.nci.org.au" in hostname'
 
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ scopes/gadi/downstream ┊
+┊ ├── bootstrap.yaml     ┊
+┊ ├── config.yaml        ┊
+┊ ├── modules.yaml       ┊
+┊ └── upstreams.yaml     ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
+- name: "access.nri.ci.downstream"
+  path: "$spack/../spack-config/scopes/ci/downstream"
+  when: '"gadi.nci.org.au" not in hostname'
+
 ╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1/gadi/downstream ┊
+┊ scopes/ci/downstream ┊
 ┊ ├── bootstrap.yaml   ┊
 ┊ ├── config.yaml      ┊
 ┊ ├── modules.yaml     ┊
 ┊ └── upstreams.yaml   ┊
 ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
 
-- name: "access.nri.ci.downstream"
-  path: "$spack/../spack-config/v1.1/ci/downstream"
-  when: '"gadi.nci.org.au" not in hostname'
-
-╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1/ci/downstream ┊
-┊ ├── bootstrap.yaml ┊
-┊ ├── config.yaml    ┊
-┊ ├── modules.yaml   ┊
-┊ └── upstreams.yaml ┊
-╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
-
 - name: "access.nri.gadi"
-  path: "$spack/../spack-config/v1.1/gadi"
+  path: "$spack/../spack-config/scopes/gadi"
   when: '"gadi.nci.org.au" in hostname'
 
 ╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1/gadi         ┊
-┊ ├── modules.yaml  ┊
+┊ scopes/gadi       ┊
 ┊ └── packages.yaml ┊
 ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
 
-- name: "access.nri.defaults"
+- name: "access.nri.ci"
+  path: "$spack/../spack-config/scopes/ci"
+  when: '"gadi.nci.org.au" not in hostname'
+
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ scopes/ci         ┊
+┊ └── packages.yaml ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
+- name: "access.nri.v1-1"
   path: "$spack/../spack-config/v1.1"
 
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ v1.1           ┊
+┊ └── repos.yaml ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
+- name: "access.nri.defaults"
+  path: "$spack/../spack-config/scopes/defaults"
+
 ╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1                 ┊
+┊ scopes/defaults      ┊
 ┊ ├── bootstrap.yaml   ┊
 ┊ ├── concretizer.yaml ┊
 ┊ ├── config.yaml      ┊
 ┊ ├── modules.yaml     ┊
 ┊ ├── packages.yaml    ┊
-┊ ├── repos.yaml       ┊
 ┊ ├── toolchains.yaml  ┊
 ┊ └── upstreams.yaml   ┊
 ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
@@ -255,27 +270,51 @@ spack repo update
 ┊ empty ┊
 ╰╌╌╌╌╌╌╌╯
 
+- name: "access.nri.gadi.upstream"
+  path: "$spack/../spack-config/scopes/gadi/upstream"
+  when: '"gadi.nci.org.au" in hostname'
+
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ scopes/gadi/upstream ┊
+┊ └── modules.yaml     ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
 - name: "access.nri.gadi"
-  path: "$spack/../spack-config/v1.1/gadi"
+  path: "$spack/../spack-config/scopes/gadi"
   when: '"gadi.nci.org.au" in hostname'
 
 ╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1/gadi         ┊
-┊ ├── modules.yaml  ┊
+┊ scopes/gadi       ┊
 ┊ └── packages.yaml ┊
 ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
 
-- name: "access.nri.defaults"
+- name: "access.nri.ci"
+  path: "$spack/../spack-config/scopes/ci"
+  when: '"gadi.nci.org.au" not in hostname'
+
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ scopes/ci         ┊
+┊ └── packages.yaml ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
+- name: "access.nri.v1-1"
   path: "$spack/../spack-config/v1.1"
 
+╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
+┊ v1.1           ┊
+┊ └── repos.yaml ┊
+╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
+
+- name: "access.nri.defaults"
+  path: "$spack/../spack-config/scopes/defaults"
+
 ╭╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╮
-┊ v1.1                 ┊
+┊ scopes/defaults      ┊
 ┊ ├── bootstrap.yaml   ┊
 ┊ ├── concretizer.yaml ┊
 ┊ ├── config.yaml      ┊
 ┊ ├── modules.yaml     ┊
 ┊ ├── packages.yaml    ┊
-┊ ├── repos.yaml       ┊
 ┊ ├── toolchains.yaml  ┊
 ┊ └── upstreams.yaml   ┊
 ╰╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╯
