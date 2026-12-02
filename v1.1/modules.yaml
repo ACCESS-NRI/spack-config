@@ -24,7 +24,6 @@ modules:
       # Modules Release 4.5.2 (2020-07-30)
       # https://github.com/spack/spack/issues/40940
       # Hence we can not use: hide_implicits: true
-      # build-cd can insert exclude_implicits: true
       all:
         autoload: direct
       projections:
