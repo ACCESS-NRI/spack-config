@@ -3,4 +3,4 @@
 # from the unrestricted release instance, to aid concretisation.
 upstreams:
   release:
-    install_tree: /g/data/vk83/apps/spack/1.1/release
+    install_tree: /g/data/vk83/apps/spack/$spack_short_version/release
