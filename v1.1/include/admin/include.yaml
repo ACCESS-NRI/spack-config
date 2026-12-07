@@ -10,6 +10,11 @@ include:
     path: "$spack/../spack-admin-config"
     optional: true
 
+  # Gadi upstream configuration scope
+  - name: "access.nri.gadi.upstream"
+    path: "$spack/../spack-config/v1.1/gadi/upstream"
+    when: '"gadi.nci.org.au" in hostname'
+
   # Gadi configuration scope
   - name: "access.nri.gadi"
     path: "$spack/../spack-config/v1.1/gadi"

@@ -13,7 +13,7 @@ packages:
     buildable: false
   openmpi:
     # https://spack.readthedocs.io/en/latest/configuration.html#environment-modifications
-    # NOTE: The corresponding modules.yaml file has to be kept in-sync
+    # NOTE: The corresponding modules.yaml files have to be kept in-sync
     #       with this section in order for the system modulefile to be
     #       loaded.
     externals:
