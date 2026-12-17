@@ -16,15 +16,20 @@ modules:
       # allows for autoloading of hidden dependencies. Lmod should support
       # hiding implicits in general, while Environment Modules requires
       # version 4.7 or higher.
+      # https://github.com/spack/spack/issues/40940
       # Gadi:
       # $ module --version
       # Modules Release 4.3.0 (2019-07-26)
       # CI:
       # $ module --version
       # Modules Release 4.5.2 (2020-07-30)
-      # https://github.com/spack/spack/issues/40940
-      # Hence we can not use: hide_implicits: true
-      # build-cd can insert exclude_implicits: true
+      # Gadi and CI have old versions of Environment Modules, hence we
+      # cannot use `hide_implicits: true`. Use exclude_implicits instead.
+      # NOTE: modulefiles are then only generated for explicit specs, so
+      # MDRs must list any other required modulefiles under
+      # modules:default:tcl:include.
+      # See https://github.com/ACCESS-NRI/spack-config/issues/146
+      exclude_implicits: true
       all:
         autoload: direct
       projections:
